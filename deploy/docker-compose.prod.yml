@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  frontend:
+    image: ghcr.io/ORG/frontend:latest
+    restart: always
+    ports:
+      - "80:80"             # Only one service should bind 80; prefer frontend responds, backend on different port or via proxy
+    environment:
+      - API_URL=http://localhost:5000
+
+  backend:
+    image: ghcr.io/ORG/backend:latest
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
